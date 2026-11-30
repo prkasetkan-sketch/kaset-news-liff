@@ -74,8 +74,16 @@
           <span class="block text-xs text-[#648381] mt-0.5">แจ้งข่าวสาร ข้อควรปฏิบัติ หรือประกาศ ใส่เพียงเนื้อหากับรูปภาพ ระบบเรียบเรียงและใส่อิโมจิ/แฮชแท็กให้</span>
         </span>
       </button>
+      <button type="button" data-type="video" class="type-btn w-full text-left bg-white rounded-2xl shadow-md border-2 border-transparent hover:border-[#648381] active:scale-[0.98] transition p-5 flex items-center gap-4">
+        <span class="text-4xl">🎬</span>
+        <span>
+          <span class="block font-bold text-lg">โพสต์วิดีโอ</span>
+          <span class="block text-xs text-[#648381] mt-0.5">อัปโหลดวิดีโอ 1 คลิป พร้อมเขียนคำบรรยาย ระบบเรียบเรียงให้แบบข่าวประชาสัมพันธ์ แล้วโพสต์ลงเพจหลังกดอนุมัติใน LINE</span>
+        </span>
+      </button>
       <input type="radio" name="post_type" id="type_field" value="field" class="hidden">
       <input type="radio" name="post_type" id="type_pr" value="pr" class="hidden">
+      <input type="radio" name="post_type" id="type_video" value="video" class="hidden">
     </div>
 
     <div id="type_bar" class="hidden flex items-center justify-between bg-white rounded-2xl shadow-sm px-4 py-3 border-l-[6px] border-[#575761]">
@@ -178,12 +186,20 @@
       <div class="card-head"><div class="num bg-[#ffbf46]/20 text-[#ffbf46]">5</div><h3 class="font-bold text-lg">เนื้อหา &amp; รูปภาพ</h3></div>
       <p id="summary_hint" class="hidden text-[11px] text-[#648381] bg-[#e4fde1]/60 p-2 rounded-lg mb-2">💡 ใส่ประเด็นสำคัญให้ครบ เช่น ข้อควรทำ/ไม่ควรทำ วันเวลา สถานที่ ช่องทางติดต่อ (ถ้ามี) ระบบจะเรียบเรียงให้น่าอ่านและใส่อิโมจิ/แฮชแท็กให้เอง จะไม่เติมข้อมูลที่ไม่ได้ใส่มา</p>
       <textarea id="summary" rows="6" class="w-full p-4 border border-[#8acb88]/30 rounded-2xl focus:ring-2 focus:ring-[#ffbf46] outline-none bg-[#f9fdf9] shadow-inner mb-4"></textarea>
-      <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-[#ffbf46]/50 rounded-2xl cursor-pointer bg-[#ffbf46]/5 hover:bg-[#ffbf46]/10 hover:border-[#ffbf46] transition text-[#d99a1c]">
+      <label id="image_box" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-[#ffbf46]/50 rounded-2xl cursor-pointer bg-[#ffbf46]/5 hover:bg-[#ffbf46]/10 hover:border-[#ffbf46] transition text-[#d99a1c]">
         <svg class="w-8 h-8 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         <p id="image_label" class="text-sm font-medium">เพิ่มรูปภาพประกอบ (สูงสุด 15 รูป)</p>
         <input type="file" id="images" multiple accept="image/*" class="hidden">
       </label>
       <div id="image_preview" class="grid grid-cols-3 gap-3 mt-4"></div>
+      <div id="video_box" class="hidden">
+        <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-[#648381]/50 rounded-2xl cursor-pointer bg-[#e4fde1]/40 hover:bg-[#e4fde1] transition text-[#648381]">
+          <span class="text-3xl mb-1">🎬</span>
+          <p id="video_label" class="text-sm font-medium">เลือกวิดีโอ (1 คลิป ไม่เกิน 100 MB)</p>
+          <input type="file" id="video_file" accept="video/*" class="hidden">
+        </label>
+        <div id="video_preview" class="mt-3"></div>
+      </div>
     </div>
 
     <div class="pt-4 pb-8 sticky bottom-0 z-10">
@@ -206,7 +222,7 @@
       </p>
       <textarea id="draft_text" rows="16" class="w-full p-4 border border-[#8acb88]/30 rounded-2xl focus:ring-2 focus:ring-[#ffbf46] outline-none bg-[#f9fdf9] shadow-inner"></textarea>
       <p id="draft_count" class="text-right text-[10px] text-[#648381] mt-1"></p>
-      <p class="lbl mt-4">รูปภาพที่แนบไว้ (แก้ไม่ได้ในหน้านี้ หากต้องการเปลี่ยนรูป ให้เริ่มส่งข่าวใหม่)</p>
+      <p class="lbl mt-4">รูปภาพ/วิดีโอที่แนบไว้ (แก้ไม่ได้ในหน้านี้ หากต้องการเปลี่ยนไฟล์ ให้เริ่มส่งข่าวใหม่)</p>
       <div id="draft_images" class="grid grid-cols-3 gap-3"></div>
     </div>
     <div class="pt-4 pb-8 sticky bottom-0 z-10">
@@ -237,6 +253,10 @@ const KASET_ACTIONS = [
 ];
 const KASET_NAME = 'นายเอนก ชื่นอารมณ์';
 const REQUIRED_HASHTAG = '#เกษตรกาญจน์';
+// อัปโหลดวิดีโอขึ้น Cloudinary (unsigned upload preset ไม่มีรหัสลับในโค้ด)
+const CLOUDINARY_CLOUD = 'uzag7flq';
+const CLOUDINARY_PRESET = 'kaset_video';
+const VIDEO_MAX_BYTES = 100 * 1024 * 1024;   // เพดานไฟล์ของแผนฟรี
 
 const MAX_IMAGES = 15;
 // ตั้งค่าการลดขนาดรูป
@@ -248,6 +268,7 @@ const MIN_SIDE = 800;              // ย่อด้านยาวได้ต
 const THAI_MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 let OFFICERS = [];
 let files = [];
+let videoFile = null;
 let userId = 'guest';
 let imageBusy = false;
 const selected = new Map();
@@ -341,8 +362,9 @@ async function enterEditMode() {
     $('draft_text').value = d.caption;
     updateDraftCount();
     const imgs = Array.isArray(d.imageUrls) ? d.imageUrls : [];
-    $('draft_images').innerHTML = imgs
-      .map(u => `<img src="${esc(u)}" class="w-full h-24 object-cover rounded-xl border border-[#648381]/20 shadow-sm" loading="lazy">`).join('');
+    $('draft_images').innerHTML = d.videoUrl
+      ? `<video src="${esc(d.videoUrl)}" class="col-span-3 w-full rounded-xl border border-[#648381]/20 bg-black" controls playsinline preload="metadata"></video>`
+      : imgs.map(u => `<img src="${esc(u)}" class="w-full h-24 object-cover rounded-xl border border-[#648381]/20 shadow-sm" loading="lazy">`).join('');
     $('edit_view').classList.remove('hidden');
   } catch (err) {
     alert('⚠️ ' + (err.message || err));
@@ -411,15 +433,22 @@ function buildStaticUI() {
 // ===== โหมดข่าว =====
 let lastType = '';
 function applyPostType() {
-  const pr = getType() === 'pr';
+  const video = getType() === 'video';
+  const pr = getType() === 'pr' || video;
   // โหมดประชาสัมพันธ์: ซ่อนวันที่/สถานที่, เกษตรจังหวัด, หัวหน้าคณะ, ผู้ร่วมคณะ
   ['basic_card', 'kaset_card', 'head_box', 'team_card'].forEach(id => $(id).classList.toggle('hidden', pr));
   $('type_hint').classList.toggle('hidden', !pr);
   $('summary_hint').classList.toggle('hidden', !pr);
+  // โหมดวิดีโอ: ซ่อนช่องรูปภาพ แสดงช่องวิดีโอแทน
+  $('image_box').classList.toggle('hidden', video);
+  $('image_preview').classList.toggle('hidden', video);
+  $('video_box').classList.toggle('hidden', !video);
   $('lbl_date').innerText = 'วันที่ปฏิบัติงาน';
   $('lbl_location').innerText = 'สถานที่';
   $('summary').rows = pr ? 10 : 6;
-  $('summary').placeholder = pr
+  $('summary').placeholder = video
+    ? '📝 พิมพ์คำบรรยายวิดีโอ เช่น\n- เรื่องราว/กิจกรรมในคลิป\n- วันเวลา สถานที่ (ถ้ามี)\n- ข้อความที่อยากให้ประชาชนรู้'
+    : pr
     ? '📝 วางข้อความหรือประเด็นที่ต้องการประชาสัมพันธ์ เช่น\n- เรื่องที่ต้องการแจ้ง\n- ข้อควรทำ / ข้อควรระวัง\n- วันเวลา สถานที่ ช่องทางติดต่อ (ถ้ามี)'
     : '📝 สรุปประเด็นสำคัญ...\n(⚠️ หากเลือก เข้าร่วม/กล่าวรายงาน/นำทีม โปรดระบุชื่อประธานในพิธีด้วย)';
   if (getType() !== lastType) { $(pr ? 'action_none' : 'action_chair').checked = true; lastType = getType(); }
@@ -430,9 +459,9 @@ function applyPostType() {
     const num = c.querySelector('.num'); if (num) num.textContent = n++;
   });
 }
-const TYPE_LABEL = { field: '📍 ข่าวลงพื้นที่', pr: '📣 ข่าวประชาสัมพันธ์' };
+const TYPE_LABEL = { field: '📍 ข่าวลงพื้นที่', pr: '📣 ข่าวประชาสัมพันธ์', video: '🎬 โพสต์วิดีโอ' };
 function chooseType(t) {
-  $(t === 'pr' ? 'type_pr' : 'type_field').checked = true;
+  $('type_' + t).checked = true;
   $('type_gate').classList.add('hidden');
   $('type_bar').classList.remove('hidden');
   $('type_name').textContent = TYPE_LABEL[t];
@@ -629,18 +658,65 @@ async function compressImage(file) {
   return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg', lastModified: Date.now() });
 }
 
+// ===== วิดีโอ (อัปโหลดขึ้น Cloudinary ทีเดียว 1 คลิป) =====
+$('video_file').addEventListener('change', (e) => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  if (!/^video\//.test(f.type) && !/\.(mp4|mov|m4v|webm)$/i.test(f.name)) return alert('กรุณาเลือกไฟล์วิดีโอ (MP4, MOV, WebM)');
+  if (f.size > VIDEO_MAX_BYTES) return alert(`วิดีโอใหญ่เกิน 100 MB (ไฟล์นี้ ${(f.size / 1048576).toFixed(0)} MB) กรุณาตัดให้สั้นลงหรือลดขนาดก่อนอัปโหลด`);
+  videoFile = f;
+  renderVideoPreview();
+});
+
+function renderVideoPreview() {
+  const box = $('video_preview');
+  if (!videoFile) { box.innerHTML = ''; $('video_label').innerText = 'เลือกวิดีโอ (1 คลิป ไม่เกิน 100 MB)'; return; }
+  $('video_label').innerText = 'เปลี่ยนวิดีโอ';
+  const url = URL.createObjectURL(videoFile);
+  box.innerHTML = `<div class="relative animate-fade-in">
+      <video src="${url}" class="w-full max-h-64 rounded-xl border border-[#648381]/20 bg-black" controls playsinline preload="metadata"></video>
+      <button type="button" id="video_remove" class="absolute -top-2 -right-2 bg-[#ffbf46] w-6 h-6 rounded-full text-xs shadow-md hover:scale-110 transition border-2 border-white font-bold">✕</button>
+    </div>
+    <p class="text-xs text-[#648381] mt-1">${esc(videoFile.name)} · ${(videoFile.size / 1048576).toFixed(1)} MB</p>`;
+  $('video_remove').onclick = () => { videoFile = null; renderVideoPreview(); };
+}
+
+// อัปโหลดตรงไป Cloudinary พร้อมรายงานความคืบหน้า คืนค่าเป็นลิงก์วิดีโอ (https)
+function uploadVideo(file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', CLOUDINARY_PRESET);
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/video/upload`);
+    xhr.timeout = 10 * 60 * 1000;   // 10 นาที
+    xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) onProgress(Math.round(ev.loaded / ev.total * 100)); };
+    xhr.onload = () => {
+      let d = null; try { d = JSON.parse(xhr.responseText); } catch (_) {}
+      if (xhr.status >= 200 && xhr.status < 300 && d && d.secure_url) resolve(d.secure_url);
+      else reject(new Error((d && d.error && d.error.message) || ('อัปโหลดวิดีโอไม่สำเร็จ (' + xhr.status + ')')));
+    };
+    xhr.onerror = () => reject(new Error('เชื่อมต่อ Cloudinary ไม่ได้ กรุณาตรวจสัญญาณอินเทอร์เน็ตแล้วลองใหม่'));
+    xhr.ontimeout = () => reject(new Error('อัปโหลดวิดีโอใช้เวลานานเกินไป กรุณาลองใหม่ในที่ที่สัญญาณดีกว่า'));
+    xhr.send(fd);
+  });
+}
+
 // ===== ส่งข้อมูล =====
 $('newsForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = $('submit_btn'), btnText = $('btn_text');
   if (!getType()) return alert('กรุณาเลือกประเภทข่าวก่อนครับ');
-  const isPR = getType() === 'pr';
+  const isVideo = getType() === 'video';
+  const isPR = getType() === 'pr' || isVideo;
 
   if (imageBusy) return alert('⏳ ระบบกำลังบีบอัดรูปภาพ กรุณารอสักครู่');
   if (!isPR && !$('activity_date').value) return alert('📅 กรุณาเลือกวันที่ครับ');
   if (!isPR && !$('location').value.trim()) return alert('📍 กรุณาระบุสถานที่ครับ');
   if (!$('summary').value.trim()) return alert('📝 กรุณาใส่เนื้อหาข่าวครับ');
-  if (files.length === 0) return alert('📸 กรุณาใส่รูปภาพประกอบอย่างน้อย 1 รูปครับ');
+  if (isVideo) { if (!videoFile) return alert('🎬 กรุณาเลือกวิดีโอครับ'); }
+  else if (files.length === 0) return alert('📸 กรุณาใส่รูปภาพประกอบอย่างน้อย 1 รูปครับ');
   if (files.length > MAX_IMAGES) return alert(`แนบรูปได้สูงสุด ${MAX_IMAGES} รูปครับ`);
 
   // ต้องเปิดผ่านแอป LINE (ล็อกอิน LIFF แล้ว) ไม่เช่นนั้นระบบส่งร่างข่าวกลับไปที่ LINE ของผู้ส่งไม่ได้
@@ -653,12 +729,18 @@ $('newsForm').addEventListener('submit', async (e) => {
   btn.disabled = true;
   try {
     const urls = [];
-    for (let i = 0; i < files.length; i++) {
-      btnText.innerHTML = `☁️ กำลังอัปโหลด... ${Math.round(i / files.length * 100)}%`;
-      const fname = `news-${Date.now()}-${Math.random().toString(36).substring(2, 8)}.jpg`;
-      const { error } = await sb.storage.from('news-images').upload(fname, files[i], { contentType: 'image/jpeg' });
-      if (error) throw error;
-      urls.push(sb.storage.from('news-images').getPublicUrl(fname).data.publicUrl);
+    let videoUrl = '';
+    if (isVideo) {
+      btnText.innerHTML = '🎬 กำลังอัปโหลดวิดีโอ... 0%';
+      videoUrl = await uploadVideo(videoFile, (pct) => { btnText.innerHTML = `🎬 กำลังอัปโหลดวิดีโอ... ${pct}%`; });
+    } else {
+      for (let i = 0; i < files.length; i++) {
+        btnText.innerHTML = `☁️ กำลังอัปโหลด... ${Math.round(i / files.length * 100)}%`;
+        const fname = `news-${Date.now()}-${Math.random().toString(36).substring(2, 8)}.jpg`;
+        const { error } = await sb.storage.from('news-images').upload(fname, files[i], { contentType: 'image/jpeg' });
+        if (error) throw error;
+        urls.push(sb.storage.from('news-images').getPublicUrl(fname).data.publicUrl);
+      }
     }
     btnText.innerHTML = '📨 กำลังส่งข้อมูล... 100%';
 
@@ -695,7 +777,7 @@ $('newsForm').addEventListener('submit', async (e) => {
       body: JSON.stringify({
         userId,
         access_token: accessToken,
-        post_type: getType(),                    // "field" | "pr"
+        post_type: isVideo ? 'pr' : getType(),   // "field" | "pr" (วิดีโอส่งเป็น pr พร้อม videoUrl)
         required_hashtag: REQUIRED_HASHTAG,
         hashtag_count: 5,
         date: $('activity_date').value,
@@ -712,7 +794,8 @@ $('newsForm').addEventListener('submit', async (e) => {
         officers_same_group: officersSameGroup,
         use_generic_term: useGeneric,
         summary: $('summary').value.trim(),
-        imageUrls: urls
+        imageUrls: urls,
+        videoUrl: videoUrl || undefined          // ไม่ส่งฟิลด์นี้เมื่อไม่ใช่โหมดวิดีโอ
       })
     });
     if (!res.ok) throw new Error('Make Webhook Error (' + res.status + ')');
